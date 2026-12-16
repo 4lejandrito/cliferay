@@ -69,6 +69,7 @@ Code Commands:
 
 Git Commands:
   brian             Forward an existing PR to Brian and close it
+  review            Review a PR in its own worktree with Claude
   backport          Backport commits to other branches
   revert            Revert commits that match a text
   set-ticket        Set the Jira ticket on your local commits

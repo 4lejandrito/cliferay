@@ -95,6 +95,7 @@ Set to true to echo all commands being run
 ## Git Commands
 
 - [brian](cliferay%20brian.md) - Forward an existing PR to Brian and close it
+- [review](cliferay%20review.md) - Review a PR in its own worktree with Claude
 - [backport](cliferay%20backport.md) - Backport commits to other branches
 - [revert](cliferay%20revert.md) - Revert commits that match a text
 - [set-ticket](cliferay%20set-ticket.md) - Set the Jira ticket on your local commits
