@@ -28,61 +28,61 @@ Usage:
   cliferay --version | -v
 
 cliferay Commands:
-  aliases            Print the aliases script
-  completions        Print the completions script
-  repo               Open the cliferay GitHub repository in the browser
-  update             Update cliferay to the latest version
+  aliases           Print the aliases script
+  completions       Print the completions script
+  repo              Open the cliferay GitHub repository in the browser
+  update            Update cliferay to the latest version
 
 Build Commands:
-  ant                Run ant
-  build              Run 'ant all'
-  bundle             Set up bundle from https://releases.liferay.com
-  gw                 Run gradlew
-  ij                 Run liferay-intellij
-  morning            Run sync, build, ij, nuke and run
-  switch             Switch to a different bundle
+  ant               Run ant
+  build             Run 'ant all'
+  bundle            Set up bundle from https://releases.liferay.com
+  gw                Run gradlew
+  ij                Run liferay-intellij
+  morning           Run sync, build, ij, nuke and run
+  switch            Switch to a different bundle
 
 Server Commands:
-  chat               Chat with the server
-  curl               Send HTTP requests to the server
-  docker             Start a Liferay Docker container
-  elastic-search     Query the Elasticsearch index
-  gogo               Open the Gogo Shell
-  kill               Kill the server
-  mysql              Manage a MySQL Docker container for the Liferay database
-  nuke               Delete all persisted data
-  run                Start the server
-  sql                Run a SQL query against the Liferay database
-  weblogic           Start a Liferay bundle on WebLogic 14.1.2
+  chat              Chat with the server
+  curl              Send HTTP requests to the server
+  docker            Start a Liferay Docker container
+  elastic-search    Query the Elasticsearch index
+  gogo              Open the Gogo Shell
+  kill              Kill the server
+  mysql             Manage a MySQL Docker container for the Liferay database
+  nuke              Delete all persisted data
+  run               Start the server
+  sql               Run a SQL query against the Liferay database
+  weblogic          Start a Liferay bundle on WebLogic 14.1.2
 
 Code Commands:
-  baseline           Run baseline in the current folder
-  build-rest         Run buildREST globally
-  changed-modules    List changed modules
-  deploy             Deploy the current folder
-  gemini             Run Liferay's Gemini
-  home               Print the current Liferay home folder path
-  format-source      Run Source Formatter globally
-  owner              Output the owner of a path based on CODEOWNERS
-  poshi              Run a Poshi test
-  super-deploy       Deploy changed modules
+  baseline          Run baseline in the current folder
+  build-rest        Run buildREST globally
+  changed-modules   List changed modules
+  deploy            Deploy the current folder
+  gemini            Run Liferay's Gemini
+  home              Print the current Liferay home folder path
+  format-source     Run Source Formatter globally
+  owner             Output the owner of a path based on CODEOWNERS
+  poshi             Run a Poshi test
+  super-deploy      Deploy changed modules
 
 Git Commands:
-  brian              Forward an existing PR to Brian and close it
-  review             Review a PR in its own worktree with Claude
-  backport           Backport commits to other branches
-  revert             Revert commits that match a text
-  set-ticket         Set the Jira ticket on your local commits
-  sync               Sync fork and local copy with upstream
-  tickets            Extract all Jira tickets from the output of 'git log'
+  brian             Forward an existing PR to Brian and close it
+  review            Review a PR in its own worktree with Claude
+  backport          Backport commits to other branches
+  revert            Revert commits that match a text
+  set-ticket        Set the Jira ticket on your local commits
+  sync              Sync fork and local copy with upstream
+  tickets           Extract all Jira tickets from the output of 'git log'
 
 Jira Commands:
-  jira               Open a Jira ticket in the browser
+  jira              Open a Jira ticket in the browser
 
 Personal Commands:
-  todo               Create a todo
-  todos              Browse your todos
-  team               Manage your team
+  todo              Create a todo
+  todos             Browse your todos
+  team              Manage your team
 
 Options:
   --help, -h

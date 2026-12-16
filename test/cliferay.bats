@@ -685,7 +685,7 @@ setup_run() {
     run git log -1 --format=%s pr-7-feature-LPD-1
     assert_output "second push"
     run cat $TMP_DIR/claude.log
-    assert_line --partial "Run 'cliferay rebuild-worktree' in the background"
+    assert_line --partial "Run 'cliferay build-worktree' in the background"
 
     # The hook copies what the main worktree has and the PR lacks. Only the
     # files the main worktree tracks are removed.
@@ -719,7 +719,7 @@ setup_run() {
     mkdir -p bundle/osgi/configs bundle/data
     echo "jdbc.default.password=root" > bundle/portal-ext.properties
     echo "enabled=true" > bundle/osgi/configs/some.config
-    LIFERAY_PROVISION_SKIP_TOMCAT=true run cliferay rebuild-worktree
+    LIFERAY_PROVISION_SKIP_TOMCAT=true run cliferay build-worktree
     rm -f $TMP_DIR/mocks/ant
     assert_success
     assert_not_exists "$LIFERAY_HOME-pr-7-feature-LPD-1/added later.txt"
@@ -732,6 +732,6 @@ setup_run() {
     assert_exists bundle/osgi/configs/some.config
     assert_not_exists bundle/data
     cd $LIFERAY_HOME
-    run cliferay rebuild-worktree
+    run cliferay build-worktree
     assert_failure
 }

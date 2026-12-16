@@ -2,7 +2,7 @@
 
 Review a PR in its own worktree with Claude  
   
-The PR is fetched into a pr-\<number\>-\<branch\> branch and Claude is opened in a worktree for it. liferay-portal's WorktreeCreate hook gives that worktree its own bundle, database and ports, and Claude runs 'cliferay rebuild-worktree' while it reviews, so the server ends up running the PR.  
+The PR is fetched into a pr-\<number\>-\<branch\> branch and Claude is opened in a worktree for it. liferay-portal's WorktreeCreate hook gives that worktree its own bundle, database and ports, and Claude runs 'cliferay build-worktree' while it reviews, so the server ends up running the PR.  
   
 Run it again on the same PR to fast-forward its worktree and get back to it.  
 
