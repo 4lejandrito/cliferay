@@ -68,6 +68,7 @@ cliferay() {
     echo
     printf "%s\n" "$(bold "Git Commands:")"
     printf "  %s   Forward an existing PR to Brian and close it\n" "$(green_bold "brian")          "
+    printf "  %s   Review a PR in its own worktree with Claude\n" "$(green_bold "review")         "
     printf "  %s   Backport commits to other branches\n" "$(green_bold "backport")       "
     printf "  %s   Revert commits that match a text\n" "$(green_bold "revert")         "
     printf "  %s   Set the Jira ticket on your local commits\n" "$(green_bold "set-ticket")     "
@@ -1491,6 +1492,45 @@ cliferay() {
   }
 
   # :command.usage
+  cliferay_review_usage() {
+    if [[ -n $long_usage ]]; then
+      printf "cliferay review\n\n"
+      printf "  Review a PR in its own worktree with Claude\n  \n  The PR is fetched into a pr-<number>-<branch> branch and Claude is opened in a\n  worktree for it. liferay-portal's WorktreeCreate hook gives that worktree its\n  own bundle, database and ports, and Claude rebuilds the bundle with 'ant all'\n  while it reviews, so the server ends up running the PR.\n  \n  Run it again on the same PR to fast-forward its worktree and get back to it.\n\n"
+    else
+      printf "cliferay review - Review a PR in its own worktree with Claude\n\n"
+    fi
+
+    printf "%s\n" "$(bold "Usage:")"
+    printf "  cliferay review PR\n"
+    printf "  cliferay review --help | -h\n"
+    echo
+
+    # :command.long_usage
+    if [[ -n "$long_usage" ]]; then
+      printf "%s\n" "$(bold "Options:")"
+
+      # :command.usage_fixed_flags
+      printf "  %s\n" "--help, -h"
+      printf "    Show this help\n"
+      echo
+
+      # :command.usage_args
+      printf "%s\n" "$(bold "Arguments:")"
+
+      # :argument.usage
+      printf "  %s\n" "PR"
+      printf "    Link to the GitHub PR\n"
+      echo
+
+      # :command.usage_examples
+      printf "%s\n" "$(bold "Examples:")"
+      printf "  cliferay review https://github.com/liferay-headless/liferay-portal/pull/1433\n"
+      echo
+
+    fi
+  }
+
+  # :command.usage
   cliferay_backport_usage() {
     printf "cliferay backport - Backport commits to other branches\n\n"
     printf "Alias: b\n"
@@ -2640,10 +2680,6 @@ cliferay() {
     echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h dxp/2025.q1.12-lts dxp/nightly")" -- "$cur")'
     echo $'      ;;'
     echo $''
-    echo $'    \'aliases\'*)'
-    echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
-    echo $'      ;;'
-    echo $''
     echo $'    \'morning\'*)'
     echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--brian --force --help --no-nuke -f -h")" -- "$cur")'
     echo $'      ;;'
@@ -2652,7 +2688,7 @@ cliferay() {
     echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
     echo $'      ;;'
     echo $''
-    echo $'    \'update\'*)'
+    echo $'    \'aliases\'*)'
     echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
     echo $'      ;;'
     echo $''
@@ -2664,8 +2700,16 @@ cliferay() {
     echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "$(cat $(cliferay bundles-folder)*/.cliferay-name 2> /dev/null) --help -h")" -- "$cur")'
     echo $'      ;;'
     echo $''
+    echo $'    \'update\'*)'
+    echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
+    echo $'      ;;'
+    echo $''
     echo $'    \'revert\'*)'
     echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--branch --help -b -h")" -- "$cur")'
+    echo $'      ;;'
+    echo $''
+    echo $'    \'review\'*)'
+    echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
     echo $'      ;;'
     echo $''
     echo $'    \'docker\'*)'
@@ -2688,10 +2732,6 @@ cliferay() {
     echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
     echo $'      ;;'
     echo $''
-    echo $'    \'mysql\'*)'
-    echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h create remove start stop")" -- "$cur")'
-    echo $'      ;;'
-    echo $''
     echo $'    \'owner\'*)'
     echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
     echo $'      ;;'
@@ -2700,16 +2740,16 @@ cliferay() {
     echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
     echo $'      ;;'
     echo $''
-    echo $'    \'brian\'*)'
-    echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
-    echo $'      ;;'
-    echo $''
     echo $'    \'todos\'*)'
     echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
     echo $'      ;;'
     echo $''
-    echo $'    \'nuke\'*)'
+    echo $'    \'brian\'*)'
     echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
+    echo $'      ;;'
+    echo $''
+    echo $'    \'mysql\'*)'
+    echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h create remove start stop")" -- "$cur")'
     echo $'      ;;'
     echo $''
     echo $'    \'team\'*)'
@@ -2724,7 +2764,7 @@ cliferay() {
     echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
     echo $'      ;;'
     echo $''
-    echo $'    \'kill\'*)'
+    echo $'    \'nuke\'*)'
     echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
     echo $'      ;;'
     echo $''
@@ -2733,6 +2773,10 @@ cliferay() {
     echo $'      ;;'
     echo $''
     echo $'    \'chat\'*)'
+    echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
+    echo $'      ;;'
+    echo $''
+    echo $'    \'kill\'*)'
     echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
     echo $'      ;;'
     echo $''
@@ -2752,12 +2796,12 @@ cliferay() {
     echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
     echo $'      ;;'
     echo $''
-    echo $'    \'sql\'*)'
-    echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
-    echo $'      ;;'
-    echo $''
     echo $'    \'run\'*)'
     echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help --profile -h -p")" -- "$cur")'
+    echo $'      ;;'
+    echo $''
+    echo $'    \'sql\'*)'
+    echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help -h")" -- "$cur")'
     echo $'      ;;'
     echo $''
     echo $'    \'ant\'*)'
@@ -2797,7 +2841,7 @@ cliferay() {
     echo $'      ;;'
     echo $''
     echo $'    *)'
-    echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help --version -h -v aliases ant b backport baseline brian build build-rest bundle changed-modules chat cm completions curl d deploy docker elastic-search format-source gemini gogo gw home ij jira kill morning mysql nuke owner poshi r repo revert run sd set-ticket sf sql super-deploy switch sync team tickets todo todos update weblogic")" -- "$cur")'
+    echo $'      while read -r; do COMPREPLY+=("$REPLY"); done < <(compgen -W "$(_cliferay_completions_filter "--help --version -h -v aliases ant b backport baseline brian build build-rest bundle changed-modules chat cm completions curl d deploy docker elastic-search format-source gemini gogo gw home ij jira kill morning mysql nuke owner poshi r repo revert review run sd set-ticket sf sql super-deploy switch sync team tickets todo todos update weblogic")" -- "$cur")'
     echo $'      ;;'
     echo $''
     echo $'  esac'
@@ -3753,6 +3797,40 @@ EOF
     gh pr comment $PR --body "$BRIAN_PR"
     gh pr close $PR
     echo $BRIAN_PR
+  }
+
+  # :command.function
+  cliferay_review_command() {
+
+    # src/commands/review.sh
+    cd "$(cliferay home)"
+
+    INFO=$(gh pr view "${args[pr]}" --json number,headRefName,url --jq '"\(.number) \(.headRefName) \(.url)"')
+    read -r NUMBER HEAD URL <<< "$INFO"
+
+    # The worktree hook names both the branch and the folder after the worktree,
+    # so the name has to be safe as a single path segment.
+    NAME=$(echo "pr-$NUMBER-$HEAD" | sed -E 's/[^A-Za-z0-9._-]+/-/g')
+    REMOTE=${URL%/pull/*}.git
+    WORKTREE=$(git worktree list --porcelain | awk -v branch="branch refs/heads/$NAME" '/^worktree /{path=substr($0, 10)} $0==branch{print path}')
+
+    if [ -n "$WORKTREE" ]; then
+        # Git refuses to fetch into a branch that is checked out, so a pull
+        # request that is already under review is fast-forwarded in its worktree.
+        echo "Updating $WORKTREE"
+        git -C "$WORKTREE" pull --ff-only "$REMOTE" "pull/$NUMBER/head" || echo "Could not fast-forward $NAME, reviewing it as it is" >&2
+    else
+        echo "Fetching $URL into $NAME"
+        git fetch "$REMOTE" "+pull/$NUMBER/head:$NAME"
+    fi
+
+    # The hook provisions the worktree with a copy of the main bundle, which only
+    # matches the pull request once it is rebuilt. The server stays down until
+    # then, since 'ant all' cannot deploy under a running one.
+    LIFERAY_PROVISION_SKIP_TOMCAT=true claude --worktree "$NAME" "Review $URL.
+
+    This worktree is on the pull request's branch, but its bundle is a copy of the main worktree's. Run 'ANT_OPTS=\"-Xmx2560m\" ant all' in the background to rebuild the bundle from this branch, and when it finishes start the server with 'bundle/tomcat-*/bin/catalina.sh jpda start'. Review the changes in the meantime."
+
   }
 
   # :command.function
@@ -5024,6 +5102,13 @@ EOF
         action="brian"
         shift
         cliferay_brian_parse_requirements "$@"
+        shift $#
+        ;;
+
+      review)
+        action="review"
+        shift
+        cliferay_review_parse_requirements "$@"
         shift $#
         ;;
 
@@ -7769,6 +7854,79 @@ EOF
   }
 
   # :command.parse_requirements
+  cliferay_review_parse_requirements() {
+    # :command.fixed_flags_filter
+    while [[ $# -gt 0 ]]; do
+      key="$1"
+      case "$key" in
+        --help | -h)
+          long_usage=yes
+          cliferay_review_usage
+          exit
+          ;;
+
+        *)
+          break
+          ;;
+
+      esac
+    done
+
+    # :command.dependencies_filter
+    missing_deps=
+    # :dependency.filter
+    if ! command -v claude >/dev/null 2>&1; then
+      printf "missing dependency: claude\n" >&2
+      printf "%s\n\n" "Install from https://claude.com/claude-code" >&2
+      missing_deps=1
+    else
+      deps['claude']="$(command -v claude | head -n1)"
+    fi
+
+    if [[ -n $missing_deps ]]; then
+      exit 1
+    fi
+
+    # :command.command_filter
+    action="review"
+
+    # :command.parse_requirements_while
+    while [[ $# -gt 0 ]]; do
+      key="$1"
+      case "$key" in
+
+        -?*)
+          printf "invalid option: %s\n" "$key" >&2
+          exit 1
+          ;;
+
+        *)
+          # :command.parse_requirements_case
+          # :command.parse_requirements_case_simple
+          # :argument.case
+          if [[ -z ${args['pr']+x} ]]; then
+            args['pr']=$1
+            shift
+          else
+            printf "invalid argument: %s\n" "$key" >&2
+            exit 1
+          fi
+
+          ;;
+
+      esac
+    done
+
+    # :command.required_args_filter
+    if [[ -z ${args['pr']+x} ]]; then
+      printf "missing required argument: PR\nusage: cliferay review PR\n" >&2
+
+      exit 1
+    fi
+
+  }
+
+  # :command.parse_requirements
   cliferay_backport_parse_requirements() {
     # :command.fixed_flags_filter
     while [[ $# -gt 0 ]]; do
@@ -9042,6 +9200,7 @@ EOF
       "poshi") cliferay_poshi_command ;;
       "super-deploy") cliferay_super_deploy_command ;;
       "brian") cliferay_brian_command ;;
+      "review") cliferay_review_command ;;
       "backport") cliferay_backport_command ;;
       "revert") cliferay_revert_command ;;
       "set-ticket") cliferay_set_ticket_command ;;

@@ -433,6 +433,25 @@ commands:
         help: Link to the GitHub PR
         required: true
 
+  - name: review
+    help: |
+      Review a PR in its own worktree with Claude
+
+      The PR is fetched into a pr-<number>-<branch> branch and Claude is opened in a worktree for it. liferay-portal's WorktreeCreate hook gives that worktree its own bundle, database and ports, and Claude rebuilds the bundle with 'ant all' while it reviews, so the server ends up running the PR.
+
+      Run it again on the same PR to fast-forward its worktree and get back to it.
+    group: Git
+    dependencies:
+      claude:
+        command: [claude]
+        help: Install from https://claude.com/claude-code
+    examples:
+      - cliferay review https://github.com/liferay-headless/liferay-portal/pull/1433
+    args:
+      - name: pr
+        help: Link to the GitHub PR
+        required: true
+
   - name: backport
     alias: b
     help: Backport commits to other branches
