@@ -27,61 +27,61 @@ cliferay() {
     echo
     # :command.usage_commands
     printf "%s\n" "$(bold "cliferay Commands:")"
-    printf "  %s   Print the aliases script\n" "$(green_bold "aliases")        "
-    printf "  %s   Print the completions script\n" "$(green_bold "completions")    "
-    printf "  %s   Open the cliferay GitHub repository in the browser\n" "$(green_bold "repo")           "
-    printf "  %s   Update cliferay to the latest version\n" "$(green_bold "update")         "
+    printf "  %s   Print the aliases script\n" "$(green_bold "aliases")         "
+    printf "  %s   Print the completions script\n" "$(green_bold "completions")     "
+    printf "  %s   Open the cliferay GitHub repository in the browser\n" "$(green_bold "repo")            "
+    printf "  %s   Update cliferay to the latest version\n" "$(green_bold "update")          "
     echo
     printf "%s\n" "$(bold "Build Commands:")"
-    printf "  %s   Run ant\n" "$(green_bold "ant")            "
-    printf "  %s   Run 'ant all'\n" "$(green_bold "build")          "
-    printf "  %s   Set up bundle from https://releases.liferay.com\n" "$(green_bold "bundle")         "
-    printf "  %s   Run gradlew\n" "$(green_bold "gw")             "
-    printf "  %s   Run liferay-intellij\n" "$(green_bold "ij")             "
-    printf "  %s   Run sync, build, ij, nuke and run\n" "$(green_bold "morning")        "
-    printf "  %s   Switch to a different bundle\n" "$(green_bold "switch")         "
+    printf "  %s   Run ant\n" "$(green_bold "ant")             "
+    printf "  %s   Run 'ant all'\n" "$(green_bold "build")           "
+    printf "  %s   Set up bundle from https://releases.liferay.com\n" "$(green_bold "bundle")          "
+    printf "  %s   Run gradlew\n" "$(green_bold "gw")              "
+    printf "  %s   Run liferay-intellij\n" "$(green_bold "ij")              "
+    printf "  %s   Run sync, build, ij, nuke and run\n" "$(green_bold "morning")         "
+    printf "  %s   Switch to a different bundle\n" "$(green_bold "switch")          "
     echo
     printf "%s\n" "$(bold "Server Commands:")"
-    printf "  %s   Chat with the server\n" "$(green_bold "chat")           "
-    printf "  %s   Send HTTP requests to the server\n" "$(green_bold "curl")           "
-    printf "  %s   Start a Liferay Docker container\n" "$(green_bold "docker")         "
-    printf "  %s   Query the Elasticsearch index\n" "$(green_bold "elastic-search") "
-    printf "  %s   Open the Gogo Shell\n" "$(green_bold "gogo")           "
-    printf "  %s   Kill the server\n" "$(green_bold "kill")           "
-    printf "  %s   Manage a MySQL Docker container for the Liferay database\n" "$(green_bold "mysql")          "
-    printf "  %s   Delete all persisted data\n" "$(green_bold "nuke")           "
-    printf "  %s   Start the server\n" "$(green_bold "run")            "
-    printf "  %s   Run a SQL query against the Liferay database\n" "$(green_bold "sql")            "
-    printf "  %s   Start a Liferay bundle on WebLogic 14.1.2\n" "$(green_bold "weblogic")       "
+    printf "  %s   Chat with the server\n" "$(green_bold "chat")            "
+    printf "  %s   Send HTTP requests to the server\n" "$(green_bold "curl")            "
+    printf "  %s   Start a Liferay Docker container\n" "$(green_bold "docker")          "
+    printf "  %s   Query the Elasticsearch index\n" "$(green_bold "elastic-search")  "
+    printf "  %s   Open the Gogo Shell\n" "$(green_bold "gogo")            "
+    printf "  %s   Kill the server\n" "$(green_bold "kill")            "
+    printf "  %s   Manage a MySQL Docker container for the Liferay database\n" "$(green_bold "mysql")           "
+    printf "  %s   Delete all persisted data\n" "$(green_bold "nuke")            "
+    printf "  %s   Start the server\n" "$(green_bold "run")             "
+    printf "  %s   Run a SQL query against the Liferay database\n" "$(green_bold "sql")             "
+    printf "  %s   Start a Liferay bundle on WebLogic 14.1.2\n" "$(green_bold "weblogic")        "
     echo
     printf "%s\n" "$(bold "Code Commands:")"
-    printf "  %s   Run baseline in the current folder\n" "$(green_bold "baseline")       "
-    printf "  %s   Run buildREST globally\n" "$(green_bold "build-rest")     "
-    printf "  %s   List changed modules\n" "$(green_bold "changed-modules")"
-    printf "  %s   Deploy the current folder\n" "$(green_bold "deploy")         "
-    printf "  %s   Run Liferay's Gemini\n" "$(green_bold "gemini")         "
-    printf "  %s   Print the current Liferay home folder path\n" "$(green_bold "home")           "
-    printf "  %s   Run Source Formatter globally\n" "$(green_bold "format-source")  "
-    printf "  %s   Output the owner of a path based on CODEOWNERS\n" "$(green_bold "owner")          "
-    printf "  %s   Run a Poshi test\n" "$(green_bold "poshi")          "
-    printf "  %s   Deploy changed modules\n" "$(green_bold "super-deploy")   "
+    printf "  %s   Run baseline in the current folder\n" "$(green_bold "baseline")        "
+    printf "  %s   Run buildREST globally\n" "$(green_bold "build-rest")      "
+    printf "  %s   List changed modules\n" "$(green_bold "changed-modules") "
+    printf "  %s   Deploy the current folder\n" "$(green_bold "deploy")          "
+    printf "  %s   Run Liferay's Gemini\n" "$(green_bold "gemini")          "
+    printf "  %s   Print the current Liferay home folder path\n" "$(green_bold "home")            "
+    printf "  %s   Run Source Formatter globally\n" "$(green_bold "format-source")   "
+    printf "  %s   Output the owner of a path based on CODEOWNERS\n" "$(green_bold "owner")           "
+    printf "  %s   Run a Poshi test\n" "$(green_bold "poshi")           "
+    printf "  %s   Deploy changed modules\n" "$(green_bold "super-deploy")    "
     echo
     printf "%s\n" "$(bold "Git Commands:")"
-    printf "  %s   Forward an existing PR to Brian and close it\n" "$(green_bold "brian")          "
-    printf "  %s   Review a PR in its own worktree with Claude\n" "$(green_bold "review")         "
-    printf "  %s   Backport commits to other branches\n" "$(green_bold "backport")       "
-    printf "  %s   Revert commits that match a text\n" "$(green_bold "revert")         "
-    printf "  %s   Set the Jira ticket on your local commits\n" "$(green_bold "set-ticket")     "
-    printf "  %s   Sync fork and local copy with upstream\n" "$(green_bold "sync")           "
-    printf "  %s   Extract all Jira tickets from the output of 'git log'\n" "$(green_bold "tickets")        "
+    printf "  %s   Forward an existing PR to Brian and close it\n" "$(green_bold "brian")           "
+    printf "  %s   Review a PR in its own worktree with Claude\n" "$(green_bold "review")          "
+    printf "  %s   Backport commits to other branches\n" "$(green_bold "backport")        "
+    printf "  %s   Revert commits that match a text\n" "$(green_bold "revert")          "
+    printf "  %s   Set the Jira ticket on your local commits\n" "$(green_bold "set-ticket")      "
+    printf "  %s   Sync fork and local copy with upstream\n" "$(green_bold "sync")            "
+    printf "  %s   Extract all Jira tickets from the output of 'git log'\n" "$(green_bold "tickets")         "
     echo
     printf "%s\n" "$(bold "Jira Commands:")"
-    printf "  %s   Open a Jira ticket in the browser\n" "$(green_bold "jira")           "
+    printf "  %s   Open a Jira ticket in the browser\n" "$(green_bold "jira")            "
     echo
     printf "%s\n" "$(bold "Personal Commands:")"
-    printf "  %s   Create a todo\n" "$(green_bold "todo")           "
-    printf "  %s   Browse your todos\n" "$(green_bold "todos")          "
-    printf "  %s   Manage your team\n" "$(green_bold "team")           "
+    printf "  %s   Create a todo\n" "$(green_bold "todo")            "
+    printf "  %s   Browse your todos\n" "$(green_bold "todos")           "
+    printf "  %s   Manage your team\n" "$(green_bold "team")            "
     echo
 
     # :command.long_usage
@@ -1495,7 +1495,7 @@ cliferay() {
   cliferay_review_usage() {
     if [[ -n $long_usage ]]; then
       printf "cliferay review\n\n"
-      printf "  Review a PR in its own worktree with Claude\n  \n  The PR is fetched into a pr-<number>-<branch> branch and Claude is opened in a\n  worktree for it. liferay-portal's WorktreeCreate hook gives that worktree its\n  own bundle, database and ports, and Claude rebuilds the bundle with 'ant all'\n  while it reviews, so the server ends up running the PR.\n  \n  Run it again on the same PR to fast-forward its worktree and get back to it.\n\n"
+      printf "  Review a PR in its own worktree with Claude\n  \n  The PR is fetched into a pr-<number>-<branch> branch and Claude is opened in a\n  worktree for it. liferay-portal's WorktreeCreate hook gives that worktree its\n  own bundle, database and ports, and Claude runs 'cliferay rebuild-worktree'\n  while it reviews, so the server ends up running the PR.\n  \n  Run it again on the same PR to fast-forward its worktree and get back to it.\n\n"
     else
       printf "cliferay review - Review a PR in its own worktree with Claude\n\n"
     fi
@@ -1525,6 +1525,58 @@ cliferay() {
       # :command.usage_examples
       printf "%s\n" "$(bold "Examples:")"
       printf "  cliferay review https://github.com/liferay-headless/liferay-portal/pull/1433\n"
+      echo
+
+    fi
+  }
+
+  # :command.usage
+  cliferay_clean_worktree_usage() {
+    if [[ -n $long_usage ]]; then
+      printf "cliferay clean-worktree\n\n"
+      printf "  Remove the files a worktree got from the main one that its branch does not\n  have\n  \n  liferay-portal's WorktreeCreate hook fills a new worktree with every file the\n  main worktree has and it lacks. On a branch older than the main one, that\n  includes sources added since, which are left untracked and can break the\n  build.\n  \n  Only untracked files that the main worktree tracks are removed.\n\n"
+    else
+      printf "cliferay clean-worktree - Remove the files a worktree got from the main one that its branch does not have\n\n"
+    fi
+
+    printf "%s\n" "$(bold "Usage:")"
+    printf "  cliferay clean-worktree\n"
+    printf "  cliferay clean-worktree --help | -h\n"
+    echo
+
+    # :command.long_usage
+    if [[ -n "$long_usage" ]]; then
+      printf "%s\n" "$(bold "Options:")"
+
+      # :command.usage_fixed_flags
+      printf "  %s\n" "--help, -h"
+      printf "    Show this help\n"
+      echo
+
+    fi
+  }
+
+  # :command.usage
+  cliferay_rebuild_worktree_usage() {
+    if [[ -n $long_usage ]]; then
+      printf "cliferay rebuild-worktree\n\n"
+      printf "  Rebuild the bundle of a worktree from its branch and start its server\n  \n  Runs 'cliferay clean-worktree' and 'ant all', and then liferay-portal's\n  WorktreeCreate hook again. 'ant all' replaces the bundle, and with it the\n  ports and the database the hook gave the worktree, so the hook has to\n  configure the new one before the server starts. The bundle's\n  portal-*.properties and osgi/configs are kept across the build.\n\n"
+    else
+      printf "cliferay rebuild-worktree - Rebuild the bundle of a worktree from its branch and start its server\n\n"
+    fi
+
+    printf "%s\n" "$(bold "Usage:")"
+    printf "  cliferay rebuild-worktree\n"
+    printf "  cliferay rebuild-worktree --help | -h\n"
+    echo
+
+    # :command.long_usage
+    if [[ -n "$long_usage" ]]; then
+      printf "%s\n" "$(bold "Options:")"
+
+      # :command.usage_fixed_flags
+      printf "  %s\n" "--help, -h"
+      printf "    Show this help\n"
       echo
 
     fi
@@ -3818,18 +3870,85 @@ EOF
         # Git refuses to fetch into a branch that is checked out, so a pull
         # request that is already under review is fast-forwarded in its worktree.
         echo "Updating $WORKTREE"
-        git -C "$WORKTREE" pull --ff-only "$REMOTE" "pull/$NUMBER/head" || echo "Could not fast-forward $NAME, reviewing it as it is" >&2
+        git -C "$WORKTREE" pull --ff-only --no-tags "$REMOTE" "pull/$NUMBER/head" || echo "Could not fast-forward $NAME, reviewing it as it is" >&2
     else
         echo "Fetching $URL into $NAME"
-        git fetch "$REMOTE" "+pull/$NUMBER/head:$NAME"
+        git fetch --no-tags "$REMOTE" "+pull/$NUMBER/head:$NAME"
     fi
 
-    # The hook provisions the worktree with a copy of the main bundle, which only
-    # matches the pull request once it is rebuilt. The server stays down until
-    # then, since 'ant all' cannot deploy under a running one.
+    # The hook provisions the worktree from the main one, which is not the pull
+    # request's code. Its server stays down until 'cliferay rebuild-worktree' has
+    # rebuilt the bundle, since 'ant all' cannot deploy under a running one.
     LIFERAY_PROVISION_SKIP_TOMCAT=true claude --worktree "$NAME" "Review $URL.
 
-    This worktree is on the pull request's branch, but its bundle is a copy of the main worktree's. Run 'ANT_OPTS=\"-Xmx2560m\" ant all' in the background to rebuild the bundle from this branch, and when it finishes start the server with 'bundle/tomcat-*/bin/catalina.sh jpda start'. Review the changes in the meantime."
+    This worktree is on the pull request's branch, but its bundle is a copy of the main worktree's. Run 'cliferay rebuild-worktree' in the background: it rebuilds the bundle from this branch with 'ant all', gives it this worktree's ports and database, and starts the server. Review the changes in the meantime."
+
+  }
+
+  # :command.function
+  cliferay_clean_worktree_command() {
+
+    # src/commands/clean-worktree.sh
+    cd "$(git rev-parse --show-toplevel)"
+
+    MAIN=$(git worktree list --porcelain | head -n 1 | cut -c10-)
+
+    if [ "$MAIN" == "$PWD" ]; then
+        echo "This is the main worktree, there is nothing to clean" >&2
+        exit 1
+    fi
+
+    # Only what the main worktree tracks is removed, so files created in this
+    # worktree, and ignored ones like the bundle and the build output, are kept.
+    COUNT=0
+    while IFS= read -r FILE; do
+        rm -f -- "$FILE"
+        COUNT=$((COUNT + 1))
+    done < <(comm -12 <(git -c core.quotepath=off ls-files --others --exclude-standard | sort) <(git -C "$MAIN" -c core.quotepath=off ls-files | sort))
+
+    echo "Removed $COUNT files copied from $MAIN"
+
+  }
+
+  # :command.function
+  cliferay_rebuild_worktree_command() {
+
+    # src/commands/rebuild-worktree.sh
+    cd "$(git rev-parse --show-toplevel)"
+
+    MAIN=$(git worktree list --porcelain | head -n 1 | cut -c10-)
+    NAME=${PWD#"$MAIN-"}
+
+    if [ "$NAME" == "$PWD" ]; then
+        echo "$PWD is not a worktree of $MAIN created by its WorktreeCreate hook" >&2
+        exit 1
+    fi
+
+    cliferay clean-worktree
+
+    # 'ant all' replaces the bundle, and the hook reads the database credentials
+    # from the properties it finds there, so the configuration that came with the
+    # copy of the main bundle is kept aside and put back.
+    BUNDLES=$(cliferay bundles-folder)
+    KEPT=$(mktemp -d)
+    mkdir -p "$BUNDLES/osgi/configs"
+    cp -a "$BUNDLES/osgi/configs" "$KEPT/configs"
+    find "$BUNDLES" -maxdepth 1 -name 'portal-*.properties' -exec cp -a {} "$KEPT" \;
+
+    ANT_OPTS="-Xmx2560m" ant all
+
+    mkdir -p "$BUNDLES/osgi/configs"
+    cp -a "$KEPT/configs/." "$BUNDLES/osgi/configs"
+    find "$KEPT" -maxdepth 1 -name 'portal-*.properties' -exec cp -a {} "$BUNDLES" \;
+    rm -rf "$KEPT"
+
+    # The new bundle has lost the ports and the database the hook gave this
+    # worktree, so the hook runs again now that the bundle is final. It finds the
+    # worktree in place, configures it and starts the server.
+    jq -cn --arg cwd "$PWD" --arg name "$NAME" '{cwd: $cwd, name: $name}' | env -u LIFERAY_PROVISION -u LIFERAY_PROVISION_SKIP_TOMCAT "$MAIN/.claude/hooks/worktree_create.sh"
+
+    # The hook has copied the main worktree's files again.
+    cliferay clean-worktree
 
   }
 
@@ -5109,6 +5228,20 @@ EOF
         action="review"
         shift
         cliferay_review_parse_requirements "$@"
+        shift $#
+        ;;
+
+      clean-worktree)
+        action="clean-worktree"
+        shift
+        cliferay_clean_worktree_parse_requirements "$@"
+        shift $#
+        ;;
+
+      rebuild-worktree)
+        action="rebuild-worktree"
+        shift
+        cliferay_rebuild_worktree_parse_requirements "$@"
         shift $#
         ;;
 
@@ -7927,6 +8060,96 @@ EOF
   }
 
   # :command.parse_requirements
+  cliferay_clean_worktree_parse_requirements() {
+    # :command.fixed_flags_filter
+    while [[ $# -gt 0 ]]; do
+      key="$1"
+      case "$key" in
+        --help | -h)
+          long_usage=yes
+          cliferay_clean_worktree_usage
+          exit
+          ;;
+
+        *)
+          break
+          ;;
+
+      esac
+    done
+
+    # :command.command_filter
+    action="clean-worktree"
+
+    # :command.parse_requirements_while
+    while [[ $# -gt 0 ]]; do
+      key="$1"
+      case "$key" in
+
+        -?*)
+          printf "invalid option: %s\n" "$key" >&2
+          exit 1
+          ;;
+
+        *)
+          # :command.parse_requirements_case
+          # :command.parse_requirements_case_simple
+          printf "invalid argument: %s\n" "$key" >&2
+          exit 1
+
+          ;;
+
+      esac
+    done
+
+  }
+
+  # :command.parse_requirements
+  cliferay_rebuild_worktree_parse_requirements() {
+    # :command.fixed_flags_filter
+    while [[ $# -gt 0 ]]; do
+      key="$1"
+      case "$key" in
+        --help | -h)
+          long_usage=yes
+          cliferay_rebuild_worktree_usage
+          exit
+          ;;
+
+        *)
+          break
+          ;;
+
+      esac
+    done
+
+    # :command.command_filter
+    action="rebuild-worktree"
+
+    # :command.parse_requirements_while
+    while [[ $# -gt 0 ]]; do
+      key="$1"
+      case "$key" in
+
+        -?*)
+          printf "invalid option: %s\n" "$key" >&2
+          exit 1
+          ;;
+
+        *)
+          # :command.parse_requirements_case
+          # :command.parse_requirements_case_simple
+          printf "invalid argument: %s\n" "$key" >&2
+          exit 1
+
+          ;;
+
+      esac
+    done
+
+  }
+
+  # :command.parse_requirements
   cliferay_backport_parse_requirements() {
     # :command.fixed_flags_filter
     while [[ $# -gt 0 ]]; do
@@ -9201,6 +9424,8 @@ EOF
       "super-deploy") cliferay_super_deploy_command ;;
       "brian") cliferay_brian_command ;;
       "review") cliferay_review_command ;;
+      "clean-worktree") cliferay_clean_worktree_command ;;
+      "rebuild-worktree") cliferay_rebuild_worktree_command ;;
       "backport") cliferay_backport_command ;;
       "revert") cliferay_revert_command ;;
       "set-ticket") cliferay_set_ticket_command ;;

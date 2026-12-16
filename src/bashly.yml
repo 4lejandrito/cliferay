@@ -437,7 +437,7 @@ commands:
     help: |
       Review a PR in its own worktree with Claude
 
-      The PR is fetched into a pr-<number>-<branch> branch and Claude is opened in a worktree for it. liferay-portal's WorktreeCreate hook gives that worktree its own bundle, database and ports, and Claude rebuilds the bundle with 'ant all' while it reviews, so the server ends up running the PR.
+      The PR is fetched into a pr-<number>-<branch> branch and Claude is opened in a worktree for it. liferay-portal's WorktreeCreate hook gives that worktree its own bundle, database and ports, and Claude runs 'cliferay rebuild-worktree' while it reviews, so the server ends up running the PR.
 
       Run it again on the same PR to fast-forward its worktree and get back to it.
     group: Git
@@ -451,6 +451,24 @@ commands:
       - name: pr
         help: Link to the GitHub PR
         required: true
+
+  - name: clean-worktree
+    help: |
+      Remove the files a worktree got from the main one that its branch does not have
+
+      liferay-portal's WorktreeCreate hook fills a new worktree with every file the main worktree has and it lacks. On a branch older than the main one, that includes sources added since, which are left untracked and can break the build.
+
+      Only untracked files that the main worktree tracks are removed.
+    private: true
+    group: Git
+
+  - name: rebuild-worktree
+    help: |
+      Rebuild the bundle of a worktree from its branch and start its server
+
+      Runs 'cliferay clean-worktree' and 'ant all', and then liferay-portal's WorktreeCreate hook again. 'ant all' replaces the bundle, and with it the ports and the database the hook gave the worktree, so the hook has to configure the new one before the server starts. The bundle's portal-*.properties and osgi/configs are kept across the build.
+    private: true
+    group: Git
 
   - name: backport
     alias: b

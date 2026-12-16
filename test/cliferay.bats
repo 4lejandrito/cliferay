@@ -674,14 +674,64 @@ setup_run() {
     assert_line --partial "ant all"
 
     # Once the worktree exists, a new push to the PR is fast-forwarded into it.
-    git worktree add $TMP_DIR/review/worktree pr-7-feature-LPD-1
-    git -C $TMP_DIR/review/worktree commit --allow-empty -m "second push"
-    git -C $TMP_DIR/review/worktree push $REMOTE HEAD:refs/pull/7/head
-    git -C $TMP_DIR/review/worktree reset --hard HEAD~1
+    git worktree add $LIFERAY_HOME-pr-7-feature-LPD-1 pr-7-feature-LPD-1
+    git -C $LIFERAY_HOME-pr-7-feature-LPD-1 commit --allow-empty -m "second push"
+    git -C $LIFERAY_HOME-pr-7-feature-LPD-1 push $REMOTE HEAD:refs/pull/7/head
+    git -C $LIFERAY_HOME-pr-7-feature-LPD-1 reset --hard HEAD~1
     run cliferay review https://github.com/liferay/liferay-portal/pull/7
     assert_success
-    assert_line "Updating $TMP_DIR/review/worktree"
+    assert_line "Updating $LIFERAY_HOME-pr-7-feature-LPD-1"
     rm -f $TMP_DIR/mocks/claude
     run git log -1 --format=%s pr-7-feature-LPD-1
     assert_output "second push"
+    run cat $TMP_DIR/claude.log
+    assert_line --partial "Run 'cliferay rebuild-worktree' in the background"
+
+    # The hook copies what the main worktree has and the PR lacks. Only the
+    # files the main worktree tracks are removed.
+    echo added > "added later.txt"
+    git add .
+    git commit -m "added later"
+    cp "added later.txt" $LIFERAY_HOME-pr-7-feature-LPD-1
+    echo mine > $LIFERAY_HOME-pr-7-feature-LPD-1/mine.txt
+    cd $LIFERAY_HOME-pr-7-feature-LPD-1
+    run cliferay clean-worktree
+    assert_success
+    assert_output "Removed 1 files copied from $LIFERAY_HOME"
+    assert_not_exists "$LIFERAY_HOME-pr-7-feature-LPD-1/added later.txt"
+    assert_exists $LIFERAY_HOME-pr-7-feature-LPD-1/mine.txt
+    cd $LIFERAY_HOME
+    run cliferay clean-worktree
+    assert_failure
+    assert_exists "$LIFERAY_HOME/added later.txt"
+
+    # The bundle is rebuilt before the hook configures it, and what the hook
+    # copies from the main worktree is removed both before and after.
+    mkdir -p $LIFERAY_HOME/.claude/hooks
+    # Like the real build, the mock replaces the bundle.
+    printf '#!/bin/sh\necho "ant $@ ANT_OPTS=$ANT_OPTS $(ls | grep added)" >> %s/rebuild.log\nrm -rf bundle\nmkdir bundle\n' "$TMP_DIR" > $TMP_DIR/mocks/ant
+    printf '#!/bin/sh\necho "hook $(cat) LIFERAY_PROVISION_SKIP_TOMCAT=$LIFERAY_PROVISION_SKIP_TOMCAT" >> %s/rebuild.log\ncp "%s/added later.txt" "%s"\n' "$TMP_DIR" "$LIFERAY_HOME" "$LIFERAY_HOME-pr-7-feature-LPD-1" > $LIFERAY_HOME/.claude/hooks/worktree_create.sh
+    chmod +x $TMP_DIR/mocks/ant $LIFERAY_HOME/.claude/hooks/worktree_create.sh
+    rm -f $TMP_DIR/rebuild.log
+    cp "added later.txt" $LIFERAY_HOME-pr-7-feature-LPD-1
+    cd $LIFERAY_HOME-pr-7-feature-LPD-1
+    echo 'app.server.parent.dir=${project.dir}/bundle' > app.server.$(id -un).properties
+    mkdir -p bundle/osgi/configs bundle/data
+    echo "jdbc.default.password=root" > bundle/portal-ext.properties
+    echo "enabled=true" > bundle/osgi/configs/some.config
+    LIFERAY_PROVISION_SKIP_TOMCAT=true run cliferay rebuild-worktree
+    rm -f $TMP_DIR/mocks/ant
+    assert_success
+    assert_not_exists "$LIFERAY_HOME-pr-7-feature-LPD-1/added later.txt"
+    assert_exists $LIFERAY_HOME-pr-7-feature-LPD-1/mine.txt
+    run cat $TMP_DIR/rebuild.log
+    assert_line --index 0 "ant all ANT_OPTS=-Xmx2560m "
+    assert_line --index 1 'hook {"cwd":"'$LIFERAY_HOME'-pr-7-feature-LPD-1","name":"pr-7-feature-LPD-1"} LIFERAY_PROVISION_SKIP_TOMCAT='
+    run cat bundle/portal-ext.properties
+    assert_output "jdbc.default.password=root"
+    assert_exists bundle/osgi/configs/some.config
+    assert_not_exists bundle/data
+    cd $LIFERAY_HOME
+    run cliferay rebuild-worktree
+    assert_failure
 }
